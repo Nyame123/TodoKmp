@@ -22,7 +22,7 @@ kotlin {
     }
 
     android {
-       namespace = "com.example.todo.shared"
+       namespace = "com.example.vaultpay.shared"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
        minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -81,7 +81,7 @@ room3 {
 sqldelight {
     databases {
         create("CacheDatabase") {
-            packageName.set("com.example.todo.cache")
+            packageName.set("com.example.vaultpay.cache")
         }
     }
 }

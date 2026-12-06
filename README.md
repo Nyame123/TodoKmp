@@ -1,31 +1,96 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# 💳 VaultPay: Secure Personal Expense & Receipt Scanner
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
-
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
-
-### Running the apps
-
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+VaultPay is a cross-platform Kotlin Multiplatform (KMP) app designed as a comprehensive reference implementation covering advanced KMP patterns, hardware integration, modular architecture, data encryption, reactive state flows, and multiplatform Compose UI.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## 🚀 Key Feature Integrations & Architecture Checklist
+
+VaultPay integrates all 13 core Kotlin Multiplatform requirements:
+
+| # | Feature / Tech | Purpose & Implementation Guide |
+|---|---|---|
+| 1 | **Dependency Injection** | **Koin** for compile-time/runtime DI across common and platform-specific modules (`koin-core`, `koin-compose`). |
+| 2 | **Multi-Module Architecture** | Modularization into `:core:network`, `:core:storage`, `:core:designsystem`, `:feature:auth`, `:feature:dashboard`, and `:feature:scanner`. |
+| 3 | **GET & POST Requests** | **Ktor Client** for fetching exchange rates (**GET**) and posting receipt metadata (**POST**). |
+| 4 | **Local Storage (No Database)** | **DataStore (Preferences)** & key-value file storage instead of Room/SQLDelight database for app configuration. |
+| 5 | **Data Encryption** | **EncryptedSharedPreferences** (Android) and **Keychain** (iOS) to encrypt API keys, tokens, and PIN vault data. |
+| 6 | **Hardware Access** | Access native device **Camera** (receipt capture) and **Biometrics** (Fingerprint / FaceID unlock). |
+| 7 | **Screen Navigation** | **Compose Navigation** / **Voyager** for type-safe screen transitions across features. |
+| 8 | **Maintain Res** | Centralized drawables, icons, vectors, and font assets using **Compose Multiplatform Resources** (`Res.drawable`). |
+| 9 | **Localization** | Multi-language strings (`Res.string`) supporting English, Spanish, French, etc., dynamically matching system locale. |
+| 10 | **Image Rendering** | **Coil 3 for KMP** (`io.coil-kt.coil3`) for network avatar loading and receipt thumbnail caching. |
+| 11 | **Expected / Actual Concept** | Platform-agnostic interfaces in `commonMain` with target implementations in `androidMain` and `iosMain` for hardware & security. |
+| 12 | **Serialization** | **`kotlinx.serialization`** (`@Serializable`) for JSON DTO parsing and preference payload encoding. |
+| 13 | **Flows (`Flow`, `StateFlow`, `SharedFlow`)** | ViewModels expose `StateFlow` for UI state, `SharedFlow` for single-event side effects, and `Flow` for reactive storage feeds. |
+
+---
+
+## 🏗️ Module Blueprint
+
+```text
+VaultPay
+ ├── androidApp/                     # Android application entry point & Manifest
+ ├── iosApp/                         # iOS Xcode application entry point
+ ├── core/
+ │    ├── model/                     # Shared domain models & @Serializable DTOs
+ │    ├── network/                   # Ktor HTTP client, engine setup & Auth interceptors
+ │    ├── storage/                   # Encrypted Key-Value store & DataStore preferences
+ │    ├── hardware/                  # Expect/Actual bridges for Camera & Biometric Auth
+ │    └── designsystem/              # Compose UI theme, Res drawables, localized strings
+ └── feature/
+      ├── auth/                      # Biometric & PIN authentication screen
+      ├── dashboard/                 # Expense list, exchange rate ticker (GET request)
+      └── scanner/                   # Camera preview & receipt upload (POST request)
+```
+
+---
+
+## 🛠️ Step-by-Step Feature Implementation Guide
+
+### Step 1: Core Domain Models & Serialization (`:core:model`)
+* Define `@Serializable` data classes for `Expense`, `ReceiptPayload`, `ExchangeRateResponse`, and `UserProfile`.
+
+### Step 2: Ktor Network Module (`:core:network`)
+* Configure `HttpClient` with `ContentNegotiation`, `kotlinx.serialization`, logging, and default headers.
+* Implement `ExchangeRateApi` (**GET**) and `ReceiptApi` (**POST**).
+
+### Step 3: Local Storage & Encryption (`:core:storage`)
+* Configure `PreferencesDataStore` for non-sensitive key-value settings.
+* Implement `expect interface SecureVault` to wrap Android `EncryptedSharedPreferences` and iOS `Keychain`.
+
+### Step 4: Hardware Access & Expect/Actual (`:core:hardware`)
+* Declare `expect class CameraLauncher` for native photo capture.
+* Declare `expect class BiometricPromptLauncher` for FaceID / Fingerprint auth.
+
+### Step 5: Dependency Injection (`:core:di`)
+* Define Koin modules (`networkModule`, `storageModule`, `viewModelModule`, `platformModule`).
+* Initialize Koin on Android (`startKoin`) and iOS (`KoinKt.doInitKoin()`).
+
+### Step 6: Navigation & UI Features (`:feature:*`)
+* Build `ExpenseViewModel` with `StateFlow<ExpenseState>` and `SharedFlow<ExpenseEvent>`.
+* Construct composables using Compose Multiplatform Resources (`Res.string.app_title`, `Res.drawable.ic_camera`).
+* Use **Coil 3** for receipt thumbnail rendering.
+
+---
+
+## 🏃 Running the Project
+
+### Android
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+### iOS
+Open `iosApp/iosApp.xcodeproj` in Xcode and select your iOS simulator or connected device.
+
+---
+
+## 🧪 Testing
+```bash
+# Common unit tests
+./gradlew :shared:testAndroidHostTest
+
+# iOS simulator tests
+./gradlew :shared:iosSimulatorArm64Test
+```

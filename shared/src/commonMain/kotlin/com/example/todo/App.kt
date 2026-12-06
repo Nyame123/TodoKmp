@@ -17,8 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.todo.ui.TodoAppScreen
 import org.jetbrains.compose.resources.painterResource
 
-import todo.shared.generated.resources.Res
-import todo.shared.generated.resources.compose_multiplatform
+// Compose resources
 
 @Composable
 @Preview

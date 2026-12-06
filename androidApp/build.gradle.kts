@@ -20,11 +20,11 @@ dependencies {
 }
 
 android {
-    namespace = "com.example.todo"
+    namespace = "com.example.vaultpay"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.example.todo"
+        applicationId = "com.example.vaultpay"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

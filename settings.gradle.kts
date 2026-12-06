@@ -1,4 +1,4 @@
-rootProject.name = "Todo"
+rootProject.name = "VaultPay"
 
 pluginManagement {
     repositories {

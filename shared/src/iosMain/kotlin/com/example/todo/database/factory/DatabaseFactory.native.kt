@@ -4,7 +4,7 @@ import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
-import com.example.todo.cache.CacheDatabase
+import com.example.vaultpay.cache.CacheDatabase
 import com.example.todo.database.room.AppRoomDatabase
 import com.example.todo.database.room.AppRoomDatabaseConstructor
 import platform.Foundation.NSHomeDirectory
