@@ -1,27 +1,29 @@
 package com.example.todo
 
 import android.os.Bundle
-import android.view.View
-import android.view.ViewGroup
-import android.view.WindowInsets
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.core.view.OnApplyWindowInsetsListener
-import androidx.core.view.ViewCompat
-import androidx.core.view.ViewGroupCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.FragmentActivity
+import com.example.todo.hardware.ActivityHolder
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
 
         super.onCreate(savedInstanceState)
+        ActivityHolder.currentActivity = this
 
         setContent {
             App()
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (ActivityHolder.currentActivity == this) {
+            ActivityHolder.currentActivity = null
         }
     }
 }
