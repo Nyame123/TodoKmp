@@ -18,10 +18,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.todo.resources.Res
+import com.example.todo.resources.live_usd_rates
+import com.example.todo.resources.refresh
+import com.example.todo.ui.theme.AppColors
+import com.example.todo.ui.theme.Dimens
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ExchangeRatesTicker(
@@ -31,37 +35,37 @@ fun ExchangeRatesTicker(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
-        shape = RoundedCornerShape(12.dp)
+            .padding(Dimens.PaddingSmall),
+        colors = CardDefaults.cardColors(containerColor = AppColors.CardBackgroundDark),
+        shape = RoundedCornerShape(Dimens.CornerRadiusMedium)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = Dimens.PaddingSmall),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Live USD Rates",
-                fontSize = 12.sp,
+                text = stringResource(Res.string.live_usd_rates),
+                fontSize = Dimens.TextSmall,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF94A3B8)
+                color = AppColors.TextGray
             )
 
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.PaddingMedium)) {
                 items(rates.toList()) { (curr, rate) ->
                     Text(
                         text = "$curr: ${((rate * 100).toLong() / 100.0)}",
-                        fontSize = 13.sp,
+                        fontSize = Dimens.TextMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF38BDF8)
+                        color = AppColors.AccentBlue
                     )
                 }
             }
 
             IconButton(onClick = onRefresh, modifier = Modifier.size(24.dp)) {
-                Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color.Gray)
+                Icon(Icons.Default.Refresh, contentDescription = stringResource(Res.string.refresh), tint = AppColors.TextGray)
             }
         }
     }

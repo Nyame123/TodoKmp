@@ -103,6 +103,10 @@ room3 {
     schemaDirectory(project.layout.projectDirectory.dir("schemas").asFile.absolutePath)
 }
 
+compose.resources {
+    packageOfResClass = "com.example.todo.resources"
+}
+
 sqldelight {
     databases {
         create("CacheDatabase") {

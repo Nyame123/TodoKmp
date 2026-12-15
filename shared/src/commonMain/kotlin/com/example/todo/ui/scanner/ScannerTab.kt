@@ -21,12 +21,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.example.todo.resources.Res
+import com.example.todo.resources.camera
+import com.example.todo.resources.capture_receipt_photo
+import com.example.todo.resources.receipt_image
+import com.example.todo.resources.receipt_scanner_subtitle
+import com.example.todo.resources.scanned_receipt_preview
+import com.example.todo.resources.smart_receipt_scanner
+import com.example.todo.ui.theme.AppColors
+import com.example.todo.ui.theme.Dimens
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ScannerTab(
@@ -36,56 +44,56 @@ fun ScannerTab(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(Dimens.PaddingLarge),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = Icons.Default.CameraAlt,
-            contentDescription = "Camera",
-            tint = Color(0xFF38BDF8),
+            contentDescription = stringResource(Res.string.camera),
+            tint = AppColors.AccentBlue,
             modifier = Modifier.size(64.dp)
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(Dimens.PaddingMedium))
 
         Text(
-            text = "Smart Receipt Scanner",
-            fontSize = 20.sp,
+            text = stringResource(Res.string.smart_receipt_scanner),
+            fontSize = Dimens.TextTitle,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = AppColors.TextWhite
         )
 
         Text(
-            text = "Capture physical receipts & auto-upload via Ktor POST API",
-            fontSize = 13.sp,
-            color = Color.Gray,
-            modifier = Modifier.padding(top = 4.dp, bottom = 24.dp)
+            text = stringResource(Res.string.receipt_scanner_subtitle),
+            fontSize = Dimens.TextSmall,
+            color = AppColors.TextGray,
+            modifier = Modifier.padding(top = 4.dp, bottom = Dimens.PaddingLarge)
         )
 
         Button(
             onClick = onScanClick,
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
-            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryBlue),
+            shape = RoundedCornerShape(Dimens.CornerRadiusMedium),
             modifier = Modifier.fillMaxWidth(0.8f)
         ) {
-            Icon(Icons.Default.CameraAlt, contentDescription = null, tint = Color.White)
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Capture Receipt Photo", color = Color.White, fontWeight = FontWeight.Bold)
+            Icon(Icons.Default.CameraAlt, contentDescription = null, tint = AppColors.TextWhite)
+            Spacer(modifier = Modifier.width(Dimens.PaddingSmall))
+            Text(stringResource(Res.string.capture_receipt_photo), color = AppColors.TextWhite, fontWeight = FontWeight.Bold)
         }
 
         if (scannedReceiptUrl != null) {
-            Spacer(modifier = Modifier.height(24.dp))
-            Text("Scanned Receipt Preview:", fontSize = 14.sp, color = Color.LightGray)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(Dimens.PaddingLarge))
+            Text(stringResource(Res.string.scanned_receipt_preview), fontSize = Dimens.TextMedium, color = AppColors.TextLightGray)
+            Spacer(modifier = Modifier.height(Dimens.PaddingSmall))
             AsyncImage(
                 model = scannedReceiptUrl,
-                contentDescription = "Receipt Image",
+                contentDescription = stringResource(Res.string.receipt_image),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(200.dp, 120.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .border(1.dp, Color(0xFF38BDF8), RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Dimens.CornerRadiusMedium))
+                    .border(1.dp, AppColors.AccentBlue, RoundedCornerShape(Dimens.CornerRadiusMedium))
             )
         }
     }

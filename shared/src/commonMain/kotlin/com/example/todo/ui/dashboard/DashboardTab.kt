@@ -21,12 +21,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.todo.model.Expense
 import com.example.todo.ui.ExpenseItemCard
+import com.example.todo.resources.Res
+import com.example.todo.resources.recent_transactions
+import com.example.todo.resources.unlock
+import com.example.todo.resources.vault_locked_warning
+import com.example.todo.ui.theme.AppColors
+import com.example.todo.ui.theme.Dimens
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DashboardTab(
@@ -37,17 +43,17 @@ fun DashboardTab(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(Dimens.PaddingMedium)
     ) {
         if (!isAuthenticated) {
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF334155))
+                    .padding(bottom = Dimens.PaddingMedium),
+                colors = CardDefaults.cardColors(containerColor = AppColors.CardBackgroundMedium)
             ) {
                 Row(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(Dimens.PaddingMedium),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -58,34 +64,34 @@ fun DashboardTab(
                         Icon(
                             Icons.Default.Lock,
                             contentDescription = null,
-                            tint = Color(0xFFF59E0B)
+                            tint = AppColors.WarningAmber
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(Dimens.PaddingSmall))
                         Text(
-                            text = "Vault is Locked. Biometric Auth recommended.",
-                            fontSize = 13.sp,
-                            color = Color.White
+                            text = stringResource(Res.string.vault_locked_warning),
+                            fontSize = Dimens.TextSmall,
+                            color = AppColors.TextWhite
                         )
                     }
                     Button(
                         onClick = onAuthenticate,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B))
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.WarningAmber)
                     ) {
-                        Text("Unlock", color = Color.Black, fontSize = 12.sp)
+                        Text(stringResource(Res.string.unlock), color = AppColors.TextBlack, fontSize = Dimens.TextSmall)
                     }
                 }
             }
         }
 
         Text(
-            text = "Recent Transactions",
-            fontSize = 18.sp,
+            text = stringResource(Res.string.recent_transactions),
+            fontSize = Dimens.TextLarge,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = AppColors.TextWhite,
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(Dimens.PaddingSmall)) {
             items(expenses) { expense ->
                 ExpenseItemCard(expense)
             }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VaultPay</string>
+    <string name="smart_receipt_scanner">Smart Receipt Scanner</string>
+    <string name="receipt_scanner_subtitle">Capture physical receipts &amp; auto-upload via Ktor POST API</string>
+    <string name="capture_receipt_photo">Capture Receipt Photo</string>
+    <string name="scanned_receipt_preview">Scanned Receipt Preview:</string>
+    <string name="camera">Camera</string>
+    <string name="receipt_image">Receipt Image</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="scanner">Scanner</string>
+    <string name="vault">Vault</string>
+    <string name="authenticate_biometrics">Authenticate Biometrics</string>
+    <string name="biometric_auth_subtitle">Verify identity to access secure vault</string>
+    <string name="vault_locked_warning">Vault is Locked. Biometric Auth recommended.</string>
+    <string name="unlock">Unlock</string>
+    <string name="recent_transactions">Recent Transactions</string>
+    <string name="vault_unlocked">Vault Unlocked</string>
+    <string name="vault_protected">Vault Protected</string>
+    <string name="vault_encryption_desc">Encrypted Keychain / EncryptedSharedPreferences + Biometrics</string>
+    <string name="profile_info">Profile Info</string>
+    <string name="biometrics_verified">Biometrics Verified</string>
+    <string name="biometrics_locked">Biometrics Locked</string>
+    <string name="reauthenticate_biometrics">Re-authenticate Biometrics</string>
+    <string name="authenticate_with_biometrics">Authenticate with Biometrics</string>
+    <string name="vaultpay">VaultPay</string>
+    <string name="avatar">Avatar</string>
+    <string name="add_expense">Add Expense</string>
+    <string name="add_new_expense">Add New Expense</string>
+    <string name="title_label">Title</string>
+    <string name="amount_label">Amount ($)</string>
+    <string name="category_label">Category</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_task">Delete Task</string>
+    <string name="enter_new_task">Enter a new task...</string>
+    <string name="live_usd_rates">Live USD Rates</string>
+    <string name="refresh">Refresh</string>
+</resources>
